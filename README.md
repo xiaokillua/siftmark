@@ -1,6 +1,6 @@
 # SiftMark
 
-[中文说明](README.zh-CN.md) | [Design notes](docs/RESEARCH_NOTES.md) | [Agent skill](skills/siftmark-web-research/SKILL.md)
+[中文说明](README.zh-CN.md) | [MCP](docs/MCP.md) | [Design notes](docs/RESEARCH_NOTES.md) | [Agent skill](skills/siftmark-web-research/SKILL.md)
 
 SiftMark is a zero-runtime-dependency Python CLI that turns public web pages into clean Markdown, JSON, JSONL, and link maps for AI agents.
 
@@ -83,6 +83,18 @@ siftmark skill --target hermes --output ./skills/siftmark-web-research
 siftmark skill --target codex --output ./skills/siftmark-web-research
 ```
 
+Open the local research console:
+
+```bash
+siftmark ui
+```
+
+Run the stdio MCP server for compatible agent clients:
+
+```bash
+siftmark mcp
+```
+
 ## Python API
 
 ```python
@@ -104,6 +116,8 @@ write_bundle(result, "example-bundle")
 siftmark fetch URL [--format markdown|json] [--output PATH]
 siftmark crawl URL [--depth N] [--max-pages N] [--output DIR]
 siftmark skill [--target generic|openclaw|hermes|codex|claude-code] [--output DIR]
+siftmark ui [--host 127.0.0.1] [--port 8765] [--no-open]
+siftmark mcp
 siftmark version
 ```
 
@@ -122,7 +136,7 @@ Use SiftMark only for public pages you are allowed to access. Respect robots.txt
 
 ## Roadmap
 
-- MCP server mode for Claude Desktop, Cursor, Codex, and OpenClaw-compatible tools
+- MCP client configuration examples for Claude Desktop, Cursor, Codex, and OpenClaw-compatible tools
 - optional Playwright adapter for JavaScript-rendered pages
 - selector memory for repeat extraction jobs
 - output templates for research reports and dataset cards

@@ -1,6 +1,6 @@
 # SiftMark
 
-[English README](README.md) | [设计笔记](docs/RESEARCH_NOTES.md) | [Agent Skill](skills/siftmark-web-research/SKILL.md)
+[English README](README.md) | [MCP](docs/MCP.md) | [设计笔记](docs/RESEARCH_NOTES.md) | [Agent Skill](skills/siftmark-web-research/SKILL.md)
 
 SiftMark 是一个零运行时依赖的 Python 命令行工具，可以把公开网页整理成适合 AI agent 使用的 Markdown、JSON、JSONL 和链接地图。
 
@@ -83,6 +83,18 @@ siftmark skill --target hermes --output ./skills/siftmark-web-research
 siftmark skill --target codex --output ./skills/siftmark-web-research
 ```
 
+打开本地研究控制台：
+
+```bash
+siftmark ui
+```
+
+运行兼容 agent 客户端的 stdio MCP server：
+
+```bash
+siftmark mcp
+```
+
 ## Python API
 
 ```python
@@ -104,6 +116,8 @@ write_bundle(result, "example-bundle")
 siftmark fetch URL [--format markdown|json] [--output PATH]
 siftmark crawl URL [--depth N] [--max-pages N] [--output DIR]
 siftmark skill [--target generic|openclaw|hermes|codex|claude-code] [--output DIR]
+siftmark ui [--host 127.0.0.1] [--port 8765] [--no-open]
+siftmark mcp
 siftmark version
 ```
 
@@ -122,7 +136,7 @@ siftmark version
 
 ## 后续路线图
 
-- MCP server 模式，方便 Claude Desktop、Cursor、Codex、OpenClaw 等工具调用
+- MCP 客户端配置示例，方便 Claude Desktop、Cursor、Codex、OpenClaw 等工具调用
 - 可选 Playwright 适配器，处理 JavaScript 渲染页面
 - 选择器记忆能力，支持重复数据抽取任务
 - 研究报告和 dataset card 输出模板

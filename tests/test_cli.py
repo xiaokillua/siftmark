@@ -33,6 +33,14 @@ class CliTests(unittest.TestCase):
             self.assertTrue(Path(tmp, "skill", "SKILL.md").exists())
             self.assertIn("Wrote", stdout.getvalue())
 
+    def test_cli_version(self):
+        stdout = io.StringIO()
+        with contextlib.redirect_stdout(stdout):
+            code = main(["version"])
+
+        self.assertEqual(code, 0)
+        self.assertIn("0.2.0", stdout.getvalue())
+
 
 if __name__ == "__main__":
     unittest.main()

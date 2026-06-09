@@ -13,11 +13,13 @@ def generate_skill(target: str, output_dir: str | Path) -> Path:
         raise ValueError(f"Unknown target '{target}'. Choose one of: {', '.join(sorted(TARGETS))}")
     destination = Path(output_dir)
     skill_path = destination / "SKILL.md"
-    write_text(skill_path, _skill_markdown(normalized))
+    write_text(skill_path, skill_markdown(normalized))
     return skill_path
 
 
-def _skill_markdown(target: str) -> str:
+def skill_markdown(target: str) -> str:
+    if target not in TARGETS:
+        raise ValueError(f"Unknown target '{target}'. Choose one of: {', '.join(sorted(TARGETS))}")
     title = "SiftMark Web Research"
     return f"""# {title}
 
@@ -53,6 +55,18 @@ Crawl a small same-domain bundle:
 
 ```bash
 siftmark crawl https://example.com --depth 1 --max-pages 10 --output ./siftmark-bundle
+```
+
+Start the local research console:
+
+```bash
+siftmark ui
+```
+
+Run the MCP server for compatible agent clients:
+
+```bash
+siftmark mcp
 ```
 
 Create another skill copy:

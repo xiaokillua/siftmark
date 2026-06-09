@@ -91,9 +91,9 @@ Lean into the wedge:
 
 1. Publish with a clear README in English and Chinese.
 2. Set the recommended GitHub topics from the README.
-3. Add a short demo GIF or terminal recording showing `siftmark fetch` and `siftmark crawl`.
+3. Add a short demo GIF or terminal recording showing `siftmark fetch`, `siftmark ui`, and `siftmark mcp`.
 4. Publish to PyPI after the first GitHub release.
-5. Add MCP server mode as the first larger follow-up.
+5. Add MCP client setup examples and keep them tested against real clients where possible.
 6. Post to communities that care about agent tooling, RAG prep, OSINT, and scraping ethics.
 7. Keep issues enabled and label good first issues around parser improvements, output templates, and integrations.
 

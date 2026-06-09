@@ -34,6 +34,18 @@ Crawl a small same-domain bundle:
 siftmark crawl https://example.com --depth 1 --max-pages 10 --output ./siftmark-bundle
 ```
 
+Start the local research console:
+
+```bash
+siftmark ui
+```
+
+Run the MCP server for compatible agent clients:
+
+```bash
+siftmark mcp
+```
+
 Create another skill copy:
 
 ```bash

@@ -8,8 +8,10 @@ from pathlib import Path
 from . import __version__
 from .crawler import CrawlOptions, crawl, write_bundle
 from .fetcher import DEFAULT_USER_AGENT, FetchError, FetchOptions, fetch_page
+from .mcp import run_stdio
 from .robots import RobotsCache
 from .skill import TARGETS, generate_skill
+from .ui import run_ui
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -22,6 +24,10 @@ def main(argv: list[str] | None = None) -> int:
         return _crawl(args)
     if args.command == "skill":
         return _skill(args)
+    if args.command == "mcp":
+        return run_stdio()
+    if args.command == "ui":
+        return _ui(args)
     if args.command == "version":
         print(__version__)
         return 0
@@ -63,6 +69,13 @@ def build_parser() -> argparse.ArgumentParser:
     skill_parser = subparsers.add_parser("skill", help="Generate an agent skill that teaches agents SiftMark.")
     skill_parser.add_argument("--target", choices=sorted(TARGETS), default="generic")
     skill_parser.add_argument("-o", "--output", default="skills/siftmark-web-research")
+
+    subparsers.add_parser("mcp", help="Run a stdio MCP server for agent clients.")
+
+    ui_parser = subparsers.add_parser("ui", help="Run a local browser research console.")
+    ui_parser.add_argument("--host", default="127.0.0.1")
+    ui_parser.add_argument("--port", type=int, default=8765)
+    ui_parser.add_argument("--no-open", action="store_true", help="Do not open the browser automatically.")
 
     subparsers.add_parser("version", help="Print the SiftMark version.")
     return parser
@@ -125,6 +138,11 @@ def _crawl(args: argparse.Namespace) -> int:
 def _skill(args: argparse.Namespace) -> int:
     path = generate_skill(args.target, args.output)
     print(f"Wrote {path}")
+    return 0
+
+
+def _ui(args: argparse.Namespace) -> int:
+    run_ui(args.host, args.port, open_browser=not args.no_open)
     return 0
 
 

@@ -13,6 +13,8 @@ class SkillTests(unittest.TestCase):
             text = path.read_text(encoding="utf-8")
             self.assertIn("SiftMark Web Research", text)
             self.assertIn("siftmark fetch", text)
+            self.assertIn("siftmark mcp", text)
+            self.assertIn("siftmark ui", text)
             self.assertIn("Target compatibility: openclaw", text)
 
 
