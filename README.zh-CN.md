@@ -6,6 +6,8 @@ SiftMark 是一个零运行时依赖的 Python 命令行工具，可以把公开
 
 它适合 OpenClaw、Hermes、Codex、Claude Code、Cursor，或者任何可以执行 shell 命令的 agent。目标是让 agent 快速拿到干净、可引用、可复用的网页上下文，而不需要启动浏览器自动化环境。
 
+![SiftMark 本地研究控制台](docs/assets/siftmark-ui.jpg)
+
 ## 为什么做这个项目
 
 AI agent 经常需要一种紧凑、可引用、可检查、可复用的网页上下文。完整浏览器自动化适合复杂流程，但很多研究任务只需要一个礼貌抓取公开页面、到处都能运行的小工具。
@@ -95,6 +97,31 @@ siftmark ui
 siftmark mcp
 ```
 
+## Demo
+
+本地控制台提供一个直观的试用流程：
+
+```bash
+siftmark ui
+```
+
+打开页面，输入公开 URL。使用 `Fetch` 抓取单页 Markdown/JSON，或使用 `Crawl` 生成小型同域名研究包。
+
+对于支持 MCP 的 agent 客户端，可以这样配置 stdio server：
+
+```json
+{
+  "mcpServers": {
+    "siftmark": {
+      "command": "siftmark",
+      "args": ["mcp"]
+    }
+  }
+}
+```
+
+更多说明见 [docs/MCP.md](docs/MCP.md)。
+
 ## Python API
 
 ```python
@@ -156,6 +183,8 @@ ai-agents web-scraping markdown python openclaw hermes-agent codex claude-code r
 python3 -m pip install -e .
 python3 -m unittest discover -s tests
 ```
+
+发布和 PyPI 准备说明见 [docs/PUBLISHING.md](docs/PUBLISHING.md)。
 
 ## License
 

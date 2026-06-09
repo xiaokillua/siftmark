@@ -97,6 +97,10 @@ Lean into the wedge:
 6. Post to communities that care about agent tooling, RAG prep, OSINT, and scraping ethics.
 7. Keep issues enabled and label good first issues around parser improvements, output templates, and integrations.
 
+Current demo asset:
+
+- `docs/assets/siftmark-ui.jpg`
+
 ## Suggested First Issues
 
 - Add `--template report` for automatic research brief output.

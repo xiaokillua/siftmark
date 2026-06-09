@@ -6,6 +6,8 @@ SiftMark is a zero-runtime-dependency Python CLI that turns public web pages int
 
 It is built for people using OpenClaw, Hermes, Codex, Claude Code, Cursor, or any shell-capable agent that needs compact, citation-friendly web context without starting a browser stack.
 
+![SiftMark local research console](docs/assets/siftmark-ui.jpg)
+
 ## Why It Exists
 
 AI agents often need compact web context that is easy to cite, inspect, and reuse. Full browser automation is useful for complex workflows, but many research tasks only need a polite public-page distiller that can run anywhere Python runs.
@@ -95,6 +97,31 @@ Run the stdio MCP server for compatible agent clients:
 siftmark mcp
 ```
 
+## Demo
+
+The local console gives the project a quick visual workflow:
+
+```bash
+siftmark ui
+```
+
+Open the page, enter a public URL, then use `Fetch` for one-page Markdown/JSON or `Crawl` for a small same-domain research bundle.
+
+For agent clients, add SiftMark as a stdio MCP server:
+
+```json
+{
+  "mcpServers": {
+    "siftmark": {
+      "command": "siftmark",
+      "args": ["mcp"]
+    }
+  }
+}
+```
+
+See [docs/MCP.md](docs/MCP.md) for details.
+
 ## Python API
 
 ```python
@@ -156,6 +183,8 @@ ai-agents web-scraping markdown python openclaw hermes-agent codex claude-code r
 python3 -m pip install -e .
 python3 -m unittest discover -s tests
 ```
+
+Release notes and PyPI preparation live in [docs/PUBLISHING.md](docs/PUBLISHING.md).
 
 ## License
 
