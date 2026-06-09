@@ -1,6 +1,6 @@
 # SiftMark
 
-[中文说明](README.zh-CN.md) | [Research notes](docs/RESEARCH_NOTES.md) | [Agent skill](skills/siftmark-web-research/SKILL.md)
+[中文说明](README.zh-CN.md) | [Design notes](docs/RESEARCH_NOTES.md) | [Agent skill](skills/siftmark-web-research/SKILL.md)
 
 SiftMark is a zero-runtime-dependency Python CLI that turns public web pages into clean Markdown, JSON, JSONL, and link maps for AI agents.
 
@@ -8,7 +8,9 @@ It is built for people using OpenClaw, Hermes, Codex, Claude Code, Cursor, or an
 
 ## Why It Exists
 
-Popular agent and scraping projects win stars because they are easy to explain, easy to try, and useful in the first minute. SiftMark takes a deliberately narrow lane:
+AI agents often need compact web context that is easy to cite, inspect, and reuse. Full browser automation is useful for complex workflows, but many research tasks only need a polite public-page distiller that can run anywhere Python runs.
+
+SiftMark focuses on that narrow job:
 
 - one URL to clean Markdown for LLM context
 - small same-domain crawls to a reusable research bundle

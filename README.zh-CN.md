@@ -1,6 +1,6 @@
 # SiftMark
 
-[English README](README.md) | [研究笔记](docs/RESEARCH_NOTES.md) | [Agent Skill](skills/siftmark-web-research/SKILL.md)
+[English README](README.md) | [设计笔记](docs/RESEARCH_NOTES.md) | [Agent Skill](skills/siftmark-web-research/SKILL.md)
 
 SiftMark 是一个零运行时依赖的 Python 命令行工具，可以把公开网页整理成适合 AI agent 使用的 Markdown、JSON、JSONL 和链接地图。
 
@@ -8,9 +8,9 @@ SiftMark 是一个零运行时依赖的 Python 命令行工具，可以把公开
 
 ## 为什么做这个项目
 
-容易获得 star 的开源项目通常有几个共同点：一句话能讲清楚，一分钟能跑起来，README 有可信的上手路径，而且对 AI agent 场景有明确价值。
+AI agent 经常需要一种紧凑、可引用、可检查、可复用的网页上下文。完整浏览器自动化适合复杂流程，但很多研究任务只需要一个礼貌抓取公开页面、到处都能运行的小工具。
 
-SiftMark 选择做一个窄但完整的工具：
+SiftMark 专注做这件窄但完整的事：
 
 - 一个 URL 转成干净 Markdown，方便放进 LLM 上下文
 - 小规模同域名 crawl，生成可复用研究包

@@ -1,8 +1,8 @@
-# SiftMark Research Notes
+# SiftMark Design Notes
 
 Date: 2026-06-10
 
-These notes summarize the public GitHub research behind SiftMark's positioning and the choices that make the repository easier to understand, try, and star.
+These notes summarize the public GitHub research behind SiftMark's positioning and the choices that make the repository easier to understand, try, and maintain.
 
 ## Reference Projects
 
@@ -87,9 +87,9 @@ Lean into the wedge:
 - small polite crawls
 - portable skills
 
-## Star Strategy
+## Release Checklist
 
-1. Publish with a polished README in English and Chinese.
+1. Publish with a clear README in English and Chinese.
 2. Set the recommended GitHub topics from the README.
 3. Add a short demo GIF or terminal recording showing `siftmark fetch` and `siftmark crawl`.
 4. Publish to PyPI after the first GitHub release.
