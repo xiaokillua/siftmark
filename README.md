@@ -186,6 +186,10 @@ python3 -m unittest discover -s tests
 
 Release notes and PyPI preparation live in [docs/PUBLISHING.md](docs/PUBLISHING.md).
 
+## Support SiftMark
+
+If SiftMark is useful in your research workflow, you can [make a one-time contribution on Ko-fi](https://ko-fi.com/templatepilotco/?hidefeed=true&widget=true&embed=true) to support its maintenance.
+
 ## License
 
 MIT

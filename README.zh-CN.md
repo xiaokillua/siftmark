@@ -186,6 +186,10 @@ python3 -m unittest discover -s tests
 
 发布和 PyPI 准备说明见 [docs/PUBLISHING.md](docs/PUBLISHING.md)。
 
+## 支持 SiftMark
+
+如果 SiftMark 帮到了你的研究工作，可以在 [Ko-fi 提供一次性赞助](https://ko-fi.com/templatepilotco/?hidefeed=true&widget=true&embed=true)，支持项目维护。
+
 ## License
 
 MIT
